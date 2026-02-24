@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UstaTop — найдите мастера в Узбекистане</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <div class="logo">UstaTop</div>
+        <button class="cta-secondary" id="openRequestTop">Разместить задачу</button>
+      </nav>
+      <div class="hero-content">
+        <p class="badge">Сделано для Узбекистана 🇺🇿</p>
+        <h1>Найдите проверенного мастера за пару минут</h1>
+        <p>
+          Ремонт, уборка, репетиторство, автоуслуги и десятки других категорий —
+          с понятными ценами и отзывами.
+        </p>
+        <button class="cta-primary" id="openRequest">Создать заявку</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="filters card">
+        <h2>Поиск исполнителей</h2>
+        <div class="filter-grid">
+          <label>
+            Категория
+            <select id="categoryFilter">
+              <option value="all">Все категории</option>
+            </select>
+          </label>
+          <label>
+            Город
+            <select id="cityFilter">
+              <option value="all">Все города</option>
+            </select>
+          </label>
+          <label>
+            Ключевое слово
+            <input id="keywordFilter" type="text" placeholder="например, сантехник" />
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Популярные специалисты</h2>
+        <div id="prosList" class="pros-grid"></div>
+        <p id="emptyState" class="empty hidden">По вашему запросу ничего не найдено.</p>
+      </section>
+
+      <section class="why card">
+        <h2>Почему UstaTop</h2>
+        <ul>
+          <li>Локальные специалисты из Ташкента, Самарканда, Намангана и других городов.</li>
+          <li>Поддержка на русском и узбекском языках.</li>
+          <li>Оценка работ по отзывам реальных клиентов.</li>
+        </ul>
+      </section>
+    </main>
+
+    <dialog id="requestDialog">
+      <form id="requestForm" method="dialog" class="request-form">
+        <h3>Создать заявку</h3>
+        <label>
+          Ваше имя
+          <input required name="name" placeholder="Например, Азиза" />
+        </label>
+        <label>
+          Город
+          <input required name="city" placeholder="Например, Ташкент" />
+        </label>
+        <label>
+          Категория
+          <input required name="category" placeholder="Например, Электрик" />
+        </label>
+        <label>
+          Описание задачи
+          <textarea required name="details" rows="4" placeholder="Что нужно сделать?"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button type="button" id="closeDialog" class="cta-secondary">Отмена</button>
+          <button type="submit" class="cta-primary">Отправить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="proCardTemplate">
+      <article class="pro-card">
+        <div class="pro-header">
+          <h3 class="pro-name"></h3>
+          <span class="pro-rating"></span>
+        </div>
+        <p class="pro-meta"></p>
+        <p class="pro-desc"></p>
+        <div class="chips"></div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
